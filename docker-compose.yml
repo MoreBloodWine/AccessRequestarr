@@ -1,0 +1,14 @@
+services:
+  accessrequestarr:
+    image: php:8.2-apache
+    container_name: accessrequestarr
+    restart: unless-stopped
+    mem_limit: 128m
+    command: bash -c "id -u media >/dev/null 2>&1 || useradd -u 1000 -g 10 -M -s /usr/sbin/nologin media; APACHE_RUN_USER=media APACHE_RUN_GROUP=uucp apache2-foreground"
+    ports:
+      - "8098:80"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /volume1/Data:/media:ro
+      - ./:/var/www/html
